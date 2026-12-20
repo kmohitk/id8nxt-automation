@@ -24,7 +24,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m02",
@@ -39,7 +40,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m03",
@@ -67,7 +69,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m04",
@@ -94,7 +97,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m05",
@@ -119,7 +123,8 @@
     "action": "draft",
     "draft_reply": "The ticket export lists SR-40087 as scheduled for 2026-12-12, 14:00–17:00. It does not include a live technician ETA.",
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m06",
@@ -132,7 +137,8 @@
     "action": "route",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m07",
@@ -159,7 +165,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m08",
@@ -186,7 +193,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m09",
@@ -211,7 +219,8 @@
     "action": "draft",
     "draft_reply": "The ticket export lists SR-40155 as scheduled for 2026-12-15, 10:00–13:00. It does not include a live technician ETA.",
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m10",
@@ -238,7 +247,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m11",
@@ -253,7 +263,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m12",
@@ -278,7 +289,8 @@
     "action": "draft",
     "draft_reply": "The ticket export lists SR-40099 as scheduled for 2026-12-12, 10:00–13:00. It does not include a live technician ETA.",
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m13",
@@ -305,7 +317,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m14",
@@ -320,7 +333,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m15",
@@ -347,7 +361,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m16",
@@ -360,7 +375,8 @@
     "action": "route",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m17",
@@ -385,7 +401,8 @@
     "action": "draft",
     "draft_reply": "The ticket export lists SR-40144 as scheduled for 2026-12-12, 14:00–17:00. It does not include a live technician ETA.",
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m18",
@@ -400,7 +417,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m19",
@@ -425,7 +443,8 @@
     "action": "draft",
     "draft_reply": "The ticket export lists SR-40118 as scheduled for 2026-12-13, 10:00–13:00. It does not include a live technician ETA.",
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m20",
@@ -453,7 +472,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m21",
@@ -470,7 +490,8 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m22",
@@ -495,7 +516,8 @@
     "action": "draft",
     "draft_reply": "The ticket export lists SR-40099 as scheduled for 2026-12-12, 10:00–13:00. It does not include a live technician ETA.",
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m23",
@@ -508,7 +530,8 @@
     "action": "route",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   },
   {
     "message_id": "m24",
@@ -523,6 +546,7 @@
     "action": "hold",
     "draft_reply": null,
     "approval_required": true,
-    "model_status": "offline_preview"
+    "decision_source": "local_rules",
+    "decision_status": "ok"
   }
 ]
