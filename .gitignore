@@ -5,3 +5,5 @@ __pycache__/
 *.py[cod]
 my-key.rtf
 output/*.tmp
+output/*.json
+!output/sample-results.json

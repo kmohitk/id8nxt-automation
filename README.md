@@ -28,7 +28,7 @@ To use Gemini, install the SDK requirements above, set `GEMINI_API_KEY` from a t
 python triage.py sample/client-inbox.json --output output/results.json
 ```
 
-The Gemini mode makes one stateless request per email. If a request fails or returns invalid JSON, that message is held for review and the CLI skips further model calls for the batch; it still writes a record for every remaining message. All drafts require human approval. This run's supplied key hit its current Gemini API quota, so the included `output/sample-results.json` was generated in offline preview mode. To run Gemini mode successfully, use a key/project with available quota.
+The Gemini mode makes one stateless request per email. If a request fails or returns invalid JSON, that message is held for review and the CLI skips further model calls for the batch; it still writes a record for every remaining message. All drafts require human approval. The included `output/sample-results.json` was generated in offline preview mode. In this environment, the first sample call returned an SDK `ServerError`; a separate minimal diagnostic request ended in `ReadTimeout`. Those results do not establish whether the key/project is valid. Google has attributed recent Gemini 4 Hydrogen 503s to temporary service overload ([Google AI Developers Forum](https://discuss.ai.google.dev/t/gemini-4-hydrogen-persistent-http-503-and-internalservererror-across-two-independent-google-accounts/210835)).
 
 ## Output fields
 
