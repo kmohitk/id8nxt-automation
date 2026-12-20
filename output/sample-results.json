@@ -1,0 +1,528 @@
+[
+  {
+    "message_id": "m01",
+    "subject": "Where is my technician?",
+    "explicit_ticket_references": [
+      "SR-40112"
+    ],
+    "matched_ticket_ids": [
+      "SR-40112"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_follow_up",
+    "risk_flags": [
+      "customer_follow_up"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m02",
+    "subject": "Refund",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "refund_status",
+    "risk_flags": [
+      "refund_system_not_available"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m03",
+    "subject": "washing machine leaking AGAIN",
+    "explicit_ticket_references": [
+      "SR-39877"
+    ],
+    "matched_ticket_ids": [
+      "SR-39877"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [
+      "schedule_not_confirmed_in_export",
+      "serious_complaint"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m04",
+    "subject": "technician kab aayega",
+    "explicit_ticket_references": [
+      "SR-40130"
+    ],
+    "matched_ticket_ids": [
+      "SR-40130"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [
+      "schedule_not_confirmed_in_export"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m05",
+    "subject": "Status of my service request",
+    "explicit_ticket_references": [
+      "SR-40087"
+    ],
+    "matched_ticket_ids": [
+      "SR-40087"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [],
+    "action": "draft",
+    "draft_reply": "The ticket export lists SR-40087 as scheduled for 2026-12-12, 14:00–17:00. It does not include a live technician ETA.",
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m06",
+    "subject": "Invoice 2291 – payment reminder",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "vendor_invoice",
+    "risk_flags": [],
+    "action": "route",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m07",
+    "subject": "Re: Where is my technician?",
+    "explicit_ticket_references": [
+      "SR-40112"
+    ],
+    "matched_ticket_ids": [
+      "SR-40112"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_follow_up",
+    "risk_flags": [
+      "customer_follow_up"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m08",
+    "subject": "Warranty claim documents",
+    "explicit_ticket_references": [
+      "SR-40141"
+    ],
+    "matched_ticket_ids": [
+      "SR-40141"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      }
+    ],
+    "intent": "vendor_invoice",
+    "risk_flags": [
+      "sensitive_data"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m09",
+    "subject": "When will my service happen",
+    "explicit_ticket_references": [
+      "SR-40155"
+    ],
+    "matched_ticket_ids": [
+      "SR-40155"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [],
+    "action": "draft",
+    "draft_reply": "The ticket export lists SR-40155 as scheduled for 2026-12-15, 10:00–13:00. It does not include a live technician ETA.",
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m10",
+    "subject": "Status",
+    "explicit_ticket_references": [
+      "SR-40102"
+    ],
+    "matched_ticket_ids": [
+      "SR-40102"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [
+      "schedule_not_confirmed_in_export"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m11",
+    "subject": "Burning smell from the microwave",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "service_status",
+    "risk_flags": [
+      "no_exact_ticket_match"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m12",
+    "subject": "Service request status",
+    "explicit_ticket_references": [
+      "SR-40099"
+    ],
+    "matched_ticket_ids": [
+      "SR-40099"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [],
+    "action": "draft",
+    "draft_reply": "The ticket export lists SR-40099 as scheduled for 2026-12-12, 10:00–13:00. It does not include a live technician ETA.",
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m13",
+    "subject": "Cancel my service request",
+    "explicit_ticket_references": [
+      "SR-40126"
+    ],
+    "matched_ticket_ids": [
+      "SR-40126"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [
+      "cancellation"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m14",
+    "subject": "Status update needed",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "service_status",
+    "risk_flags": [
+      "no_exact_ticket_match"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m15",
+    "subject": "Re: Re: Where is my technician?",
+    "explicit_ticket_references": [
+      "SR-40112"
+    ],
+    "matched_ticket_ids": [
+      "SR-40112"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_follow_up",
+    "risk_flags": [
+      "customer_follow_up"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m16",
+    "subject": "Partnership",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "sales_pitch",
+    "risk_flags": [],
+    "action": "route",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m17",
+    "subject": "Technician visit",
+    "explicit_ticket_references": [
+      "SR-40144"
+    ],
+    "matched_ticket_ids": [
+      "SR-40144"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [],
+    "action": "draft",
+    "draft_reply": "The ticket export lists SR-40144 as scheduled for 2026-12-12, 14:00–17:00. It does not include a live technician ETA.",
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m18",
+    "subject": "Refund status KH-77960",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "refund_status",
+    "risk_flags": [
+      "refund_system_not_available"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m19",
+    "subject": "Status",
+    "explicit_ticket_references": [
+      "SR-40118"
+    ],
+    "matched_ticket_ids": [
+      "SR-40118"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [],
+    "action": "draft",
+    "draft_reply": "The ticket export lists SR-40118 as scheduled for 2026-12-13, 10:00–13:00. It does not include a live technician ETA.",
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m20",
+    "subject": "Wrong technician behaviour",
+    "explicit_ticket_references": [
+      "SR-40093"
+    ],
+    "matched_ticket_ids": [
+      "SR-40093"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [
+      "schedule_not_confirmed_in_export",
+      "serious_complaint"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m21",
+    "subject": "Service date?",
+    "explicit_ticket_references": [
+      "SR-40160"
+    ],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "service_status",
+    "risk_flags": [
+      "no_exact_ticket_match"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m22",
+    "subject": "Status please",
+    "explicit_ticket_references": [
+      "SR-40099"
+    ],
+    "matched_ticket_ids": [
+      "SR-40099"
+    ],
+    "ticket_facts": [
+      {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      }
+    ],
+    "intent": "service_status",
+    "risk_flags": [],
+    "action": "draft",
+    "draft_reply": "The ticket export lists SR-40099 as scheduled for 2026-12-12, 10:00–13:00. It does not include a live technician ETA.",
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m23",
+    "subject": "Geyser installation",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "installation_booking",
+    "risk_flags": [],
+    "action": "route",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  },
+  {
+    "message_id": "m24",
+    "subject": "service request",
+    "explicit_ticket_references": [],
+    "matched_ticket_ids": [],
+    "ticket_facts": [],
+    "intent": "service_status",
+    "risk_flags": [
+      "no_exact_ticket_match"
+    ],
+    "action": "hold",
+    "draft_reply": null,
+    "approval_required": true,
+    "model_status": "offline_preview"
+  }
+]
