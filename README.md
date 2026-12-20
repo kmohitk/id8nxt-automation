@@ -16,6 +16,16 @@ python3 triage.py sample/client-inbox.json --output output/results.json
 
 All outputs set `approval_required` to `true`. The included `output/sample-results.json` is the result for the sample inbox.
 
+## Review and handoff
+
+1. Open `review.html` in a browser.
+2. Select the JSON file produced by the CLI.
+3. For each reply proposal, compare its matched ticket facts with the draft, then choose **Approve for handoff** or **Reject**. Hold and route records are shown without a reply proposal.
+4. When every proposal has a decision, choose **Export approved handoff**. The downloaded JSON contains approved drafts only, with message IDs, ticket references, facts, reviewer initials (if entered), and decision times.
+5. Share that file with the support team through its approved internal channel. Agents use the message ID to find the original email, verify the recipient and current ticket state, then send from the normal support inbox.
+
+The review page is a local static HTML file. It has no server or network calls and keeps decisions in page memory until the handoff is downloaded; closing or refreshing the page clears unfinished decisions. It does not send customer replies or change tickets.
+
 ## Output fields
 
 Each JSON record contains the email `message_id`, sanitized subject, explicit ticket references, exact matched ticket IDs and facts, intent and risk flags, recommended action (`draft`, `hold`, or `route`), optional `draft_reply`, approval requirement, decision source, and decision status. `message_id` (such as `m01`) identifies the email; only an explicit `SR-` reference can match a service ticket.
