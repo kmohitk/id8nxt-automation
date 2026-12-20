@@ -204,12 +204,28 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Processed {position}/{total}: {result['message_id']} ({result['decision_status']})", file=sys.stderr)
 
         results = process_inbox(load_json(args.input), local_rules_classifier, progress)
+        html_template_path = Path(__file__).with_name("review.html")
+        html_template = html_template_path.read_text(encoding="utf-8")
+        placeholder = "<!-- TRIAGE_DATA_PLACEHOLDER -->"
+        if placeholder not in html_template:
+            raise ValueError(f"Review template is missing its data placeholder: {html_template_path}")
+        embedded = json.dumps(
+            {"source_file": args.input.name, "records": results},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        embedded = (embedded.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+                    .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+        data_script = f'<script id="triage-data" type="application/json">{embedded}</script>'
+        generated_html = html_template.replace(placeholder, data_script, 1)
+        html_output = args.output.with_suffix(".html")
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        html_output.write_text(generated_html, encoding="utf-8")
     except (OSError, ValueError, RuntimeError) as exc:
         print(f"triage failed: {exc}", file=sys.stderr)
         return 1
-    print(f"Wrote {len(results)} triage records to {args.output}")
+    print(f"Wrote {len(results)} triage records to {args.output} and {html_output}")
     return 0
 
 

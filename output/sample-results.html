@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support draft review</title>
+  <style>
+    :root { color-scheme: light; --ink:#18212b; --muted:#5b6877; --line:#d7dee6; --surface:#fff; --wash:#f3f6f8; --blue:#165d9c; --green:#126b46; --red:#a33131; --amber:#81530b; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--wash); color:var(--ink); font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(1100px,calc(100% - 32px)); margin:32px auto 64px; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { margin-bottom:8px; font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.15; }
+    h2 { font-size:1.2rem; margin-bottom:10px; }
+    h3 { font-size:1rem; margin-bottom:4px; }
+    .lede,.muted { color:var(--muted); }
+    .panel,.message { background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 2px 8px #1e29330a; }
+    .panel { padding:20px; margin:22px 0; }
+    .controls { display:grid; grid-template-columns:minmax(200px,1fr) minmax(170px,.55fr) minmax(180px,.65fr); gap:14px; align-items:end; }
+    label { display:block; font-weight:650; margin-bottom:6px; }
+    input[type=file],input[type=text],select { width:100%; min-height:42px; border:1px solid #aeb9c5; border-radius:7px; background:white; color:var(--ink); padding:8px 10px; font:inherit; }
+    input[type=file] { padding:6px; }
+    button { font:inherit; font-weight:650; min-height:40px; padding:8px 14px; border:1px solid #8996a4; border-radius:7px; background:white; color:var(--ink); cursor:pointer; }
+    button:hover:not(:disabled) { background:#edf3f8; }
+    button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #4c9de0; outline-offset:2px; }
+    button:disabled { cursor:not-allowed; opacity:.52; }
+    .primary { color:white; background:var(--blue); border-color:var(--blue); }
+    .primary:hover:not(:disabled) { background:#104b80; }
+    .approve { color:var(--green); border-color:#71a98f; }
+    .reject { color:var(--red); border-color:#c98d8d; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+    .summary { display:flex; flex-wrap:wrap; gap:10px 20px; margin:18px 0 8px; }
+    .summary strong { font-size:1.1rem; }
+    .note { padding:12px 14px; border-left:4px solid #7894ad; background:#edf3f7; border-radius:4px; color:#344657; }
+    .notice { min-height:24px; margin:12px 0 0; font-weight:600; }
+    .notice.error { color:var(--red); }
+    #results { display:grid; gap:14px; }
+    .message { padding:18px; }
+    .message-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:12px; }
+    .message-head p { margin:0; color:var(--muted); }
+    .badge,.risk { display:inline-block; border-radius:999px; font-size:.82rem; font-weight:700; padding:3px 9px; background:#e9eef3; color:#344657; }
+    .badge.draft { background:#e7f0fa; color:#164e7d; }
+    .badge.hold { background:#fff2d9; color:var(--amber); }
+    .badge.route { background:#eee9f8; color:#583b83; }
+    .badge.approved { background:#e3f3eb; color:var(--green); }
+    .badge.rejected { background:#fae9e9; color:var(--red); }
+    .risk-list { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+    .risk { background:#fff2d9; color:#684306; }
+    .facts { display:flex; flex-wrap:wrap; gap:6px 16px; padding:10px 12px; border:1px solid #e2e8ee; border-radius:7px; background:#fafbfd; margin:8px 0 14px; }
+    .facts span { overflow-wrap:anywhere; }
+    .draft-box { white-space:pre-wrap; overflow-wrap:anywhere; border-left:3px solid #9bb4ca; padding:10px 12px; background:#f7f9fb; border-radius:3px; }
+    .actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .decision { margin:0; color:var(--muted); }
+    .empty { padding:24px; text-align:center; color:var(--muted); border:1px dashed #aeb9c5; border-radius:10px; }
+    .footer { margin-top:24px; color:var(--muted); font-size:.92rem; }
+    @media (max-width:700px) { main { margin-top:20px; } .controls { grid-template-columns:1fr; } .message-head { display:block; } .message-head .badge { margin-top:8px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Support draft review</h1>
+    <p class="lede">Review each proposed reply against the ticket facts. Only approved drafts are included in the handoff file.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="load-heading">
+    <h2 id="load-heading">1. Load CLI output</h2>
+    <div class="controls">
+      <div id="file-control">
+        <label for="file">CLI JSON file</label>
+        <input id="file" type="file" accept=".json,application/json">
+      </div>
+      <div>
+        <label for="filter">Show</label>
+        <select id="filter">
+          <option value="all">All messages</option>
+          <option value="pending">Pending proposals</option>
+          <option value="approved">Approved proposals</option>
+          <option value="rejected">Rejected proposals</option>
+          <option value="no-proposal">No reply proposal</option>
+        </select>
+      </div>
+      <div>
+        <label for="reviewer">Reviewer initials (optional)</label>
+        <input id="reviewer" type="text" maxlength="40" autocomplete="off" placeholder="e.g. AK">
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="export" class="primary" disabled>Export approved handoff</button>
+      <button id="reset" disabled>Clear decisions</button>
+      <span id="file-name" class="muted">No file loaded</span>
+    </div>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <p class="note">This page reads the selected file locally. It does not upload data, retain decisions after the page is closed, send replies, or change tickets. The export contains approved drafts only. Rejected drafts and hold/route items are not included.</p>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="review-heading">
+    <h2 id="review-heading">2. Review proposals</h2>
+    <div id="results"><div class="empty">Choose a CLI JSON file to begin.</div></div>
+  </section>
+  <p class="footer">Before sending an approved draft, the support agent should open the original email, verify the recipient and current ticket state, and send from the approved support channel.</p>
+</main>
+<script id="triage-data" type="application/json">{"source_file":"client-inbox.json","records":[{"message_id":"m01","subject":"Where is my technician?","explicit_ticket_references":["SR-40112"],"matched_ticket_ids":["SR-40112"],"ticket_facts":[{"ticket":"SR-40112","product":"Split AC","status":"scheduled","visit_date":"2026-12-11","slot":"10:00-13:00"}],"intent":"service_follow_up","risk_flags":["customer_follow_up"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m02","subject":"Refund","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"refund_status","risk_flags":["refund_system_not_available"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m03","subject":"washing machine leaking AGAIN","explicit_ticket_references":["SR-39877"],"matched_ticket_ids":["SR-39877"],"ticket_facts":[{"ticket":"SR-39877","product":"Front-load washer","status":"closed","visit_date":"2026-12-04","slot":"10:00-13:00"}],"intent":"service_status","risk_flags":["schedule_not_confirmed_in_export","serious_complaint"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m04","subject":"technician kab aayega","explicit_ticket_references":["SR-40130"],"matched_ticket_ids":["SR-40130"],"ticket_facts":[{"ticket":"SR-40130","product":"Refrigerator","status":"unassigned","visit_date":null,"slot":null}],"intent":"service_status","risk_flags":["schedule_not_confirmed_in_export"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m05","subject":"Status of my service request","explicit_ticket_references":["SR-40087"],"matched_ticket_ids":["SR-40087"],"ticket_facts":[{"ticket":"SR-40087","product":"Split AC","status":"scheduled","visit_date":"2026-12-12","slot":"14:00-17:00"}],"intent":"service_status","risk_flags":[],"action":"draft","draft_reply":"The ticket export lists SR-40087 as scheduled for 2026-12-12, 14:00–17:00. It does not include a live technician ETA.","approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m06","subject":"Invoice 2291 – payment reminder","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"vendor_invoice","risk_flags":[],"action":"route","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m07","subject":"Re: Where is my technician?","explicit_ticket_references":["SR-40112"],"matched_ticket_ids":["SR-40112"],"ticket_facts":[{"ticket":"SR-40112","product":"Split AC","status":"scheduled","visit_date":"2026-12-11","slot":"10:00-13:00"}],"intent":"service_follow_up","risk_flags":["customer_follow_up"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m08","subject":"Warranty claim documents","explicit_ticket_references":["SR-40141"],"matched_ticket_ids":["SR-40141"],"ticket_facts":[{"ticket":"SR-40141","product":"Front-load washer","status":"awaiting_documents","visit_date":null,"slot":null}],"intent":"vendor_invoice","risk_flags":["sensitive_data"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m09","subject":"When will my service happen","explicit_ticket_references":["SR-40155"],"matched_ticket_ids":["SR-40155"],"ticket_facts":[{"ticket":"SR-40155","product":"Dishwasher","status":"scheduled","visit_date":"2026-12-15","slot":"10:00-13:00"}],"intent":"service_status","risk_flags":[],"action":"draft","draft_reply":"The ticket export lists SR-40155 as scheduled for 2026-12-15, 10:00–13:00. It does not include a live technician ETA.","approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m10","subject":"Status","explicit_ticket_references":["SR-40102"],"matched_ticket_ids":["SR-40102"],"ticket_facts":[{"ticket":"SR-40102","product":"Chimney","status":"awaiting_part","visit_date":null,"slot":null}],"intent":"service_status","risk_flags":["schedule_not_confirmed_in_export"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m11","subject":"Burning smell from the microwave","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"service_status","risk_flags":["no_exact_ticket_match"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m12","subject":"Service request status","explicit_ticket_references":["SR-40099"],"matched_ticket_ids":["SR-40099"],"ticket_facts":[{"ticket":"SR-40099","product":"Refrigerator","status":"scheduled","visit_date":"2026-12-12","slot":"10:00-13:00"}],"intent":"service_status","risk_flags":[],"action":"draft","draft_reply":"The ticket export lists SR-40099 as scheduled for 2026-12-12, 10:00–13:00. It does not include a live technician ETA.","approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m13","subject":"Cancel my service request","explicit_ticket_references":["SR-40126"],"matched_ticket_ids":["SR-40126"],"ticket_facts":[{"ticket":"SR-40126","product":"Top-load washer","status":"scheduled","visit_date":"2026-12-12","slot":"14:00-17:00"}],"intent":"service_status","risk_flags":["cancellation"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m14","subject":"Status update needed","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"service_status","risk_flags":["no_exact_ticket_match"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m15","subject":"Re: Re: Where is my technician?","explicit_ticket_references":["SR-40112"],"matched_ticket_ids":["SR-40112"],"ticket_facts":[{"ticket":"SR-40112","product":"Split AC","status":"scheduled","visit_date":"2026-12-11","slot":"10:00-13:00"}],"intent":"service_follow_up","risk_flags":["customer_follow_up"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m16","subject":"Partnership","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"sales_pitch","risk_flags":[],"action":"route","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m17","subject":"Technician visit","explicit_ticket_references":["SR-40144"],"matched_ticket_ids":["SR-40144"],"ticket_facts":[{"ticket":"SR-40144","product":"Split AC","status":"scheduled","visit_date":"2026-12-12","slot":"14:00-17:00"}],"intent":"service_status","risk_flags":[],"action":"draft","draft_reply":"The ticket export lists SR-40144 as scheduled for 2026-12-12, 14:00–17:00. It does not include a live technician ETA.","approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m18","subject":"Refund status KH-77960","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"refund_status","risk_flags":["refund_system_not_available"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m19","subject":"Status","explicit_ticket_references":["SR-40118"],"matched_ticket_ids":["SR-40118"],"ticket_facts":[{"ticket":"SR-40118","product":"Water purifier","status":"scheduled","visit_date":"2026-12-13","slot":"10:00-13:00"}],"intent":"service_status","risk_flags":[],"action":"draft","draft_reply":"The ticket export lists SR-40118 as scheduled for 2026-12-13, 10:00–13:00. It does not include a live technician ETA.","approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m20","subject":"Wrong technician behaviour","explicit_ticket_references":["SR-40093"],"matched_ticket_ids":["SR-40093"],"ticket_facts":[{"ticket":"SR-40093","product":"Front-load washer","status":"closed","visit_date":"2026-12-10","slot":"10:00-13:00"}],"intent":"service_status","risk_flags":["schedule_not_confirmed_in_export","serious_complaint"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m21","subject":"Service date?","explicit_ticket_references":["SR-40160"],"matched_ticket_ids":[],"ticket_facts":[],"intent":"service_status","risk_flags":["no_exact_ticket_match"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m22","subject":"Status please","explicit_ticket_references":["SR-40099"],"matched_ticket_ids":["SR-40099"],"ticket_facts":[{"ticket":"SR-40099","product":"Refrigerator","status":"scheduled","visit_date":"2026-12-12","slot":"10:00-13:00"}],"intent":"service_status","risk_flags":[],"action":"draft","draft_reply":"The ticket export lists SR-40099 as scheduled for 2026-12-12, 10:00–13:00. It does not include a live technician ETA.","approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m23","subject":"Geyser installation","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"installation_booking","risk_flags":[],"action":"route","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"},{"message_id":"m24","subject":"service request","explicit_ticket_references":[],"matched_ticket_ids":[],"ticket_facts":[],"intent":"service_status","risk_flags":["no_exact_ticket_match"],"action":"hold","draft_reply":null,"approval_required":true,"decision_source":"local_rules","decision_status":"ok"}]}</script>
+<script>
+(() => {
+  "use strict";
+  const fileInput = document.getElementById("file");
+  const filterInput = document.getElementById("filter");
+  const reviewerInput = document.getElementById("reviewer");
+  const resultsNode = document.getElementById("results");
+  const summaryNode = document.getElementById("summary");
+  const noticeNode = document.getElementById("notice");
+  const fileNameNode = document.getElementById("file-name");
+  const exportButton = document.getElementById("export");
+  const resetButton = document.getElementById("reset");
+
+  let records = [];
+  let decisions = new Map();
+  let sourceFile = "";
+
+  const isProposal = record => record.action === "draft" && typeof record.draft_reply === "string" && record.draft_reply.trim().length > 0;
+  const approvedCount = () => [...decisions.values()].filter(decision => decision.status === "approved").length;
+  const rejectedCount = () => [...decisions.values()].filter(decision => decision.status === "rejected").length;
+  const proposalCount = () => records.filter(isProposal).length;
+  const pendingCount = () => proposalCount() - approvedCount() - rejectedCount();
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function showNotice(message, isError = false) {
+    noticeNode.textContent = message;
+    noticeNode.classList.toggle("error", isError);
+  }
+
+  function validateRecords(value) {
+    if (!Array.isArray(value)) throw new Error("Expected the CLI output to be a JSON array.");
+    const ids = new Set();
+    for (const record of value) {
+      if (!record || typeof record !== "object" || typeof record.message_id !== "string" || !record.message_id.trim()) {
+        throw new Error("Every output record must have a message_id.");
+      }
+      if (ids.has(record.message_id)) throw new Error(`Duplicate message_id: ${record.message_id}`);
+      ids.add(record.message_id);
+      if (!["draft", "hold", "route"].includes(record.action)) throw new Error(`Unexpected action for ${record.message_id}.`);
+      if (record.action === "draft" && !isProposal(record)) throw new Error(`Draft ${record.message_id} has no reply text.`);
+    }
+    return value;
+  }
+
+  function renderSummary() {
+    const total = records.length;
+    const count = (label, value) => {
+      const span = element("span");
+      const strong = element("strong", "", String(value));
+      span.append(strong, document.createTextNode(` ${label}`));
+      return span;
+    };
+    summaryNode.replaceChildren(
+      count("messages", total),
+      count("proposals", proposalCount()),
+      count("pending", pendingCount()),
+      count("approved", approvedCount()),
+      count("rejected", rejectedCount())
+    );
+    exportButton.disabled = total === 0 || pendingCount() !== 0;
+    resetButton.disabled = decisions.size === 0;
+    exportButton.textContent = pendingCount() === 0 ? `Export ${approvedCount()} approved draft${approvedCount() === 1 ? "" : "s"}` : `Review ${pendingCount()} pending proposal${pendingCount() === 1 ? "" : "s"} first`;
+  }
+
+  function makeFact(label, value) {
+    const span = element("span");
+    span.append(element("strong", "", `${label}: `), document.createTextNode(value));
+    return span;
+  }
+
+  function renderRecord(record) {
+    const card = element("article", "message");
+    const header = element("div", "message-head");
+    const titleBlock = element("div");
+    titleBlock.append(element("h3", "", `${record.message_id} · ${record.subject || "(no subject)"}`));
+    const metadata = [record.intent, record.matched_ticket_ids?.length ? `Ticket ${record.matched_ticket_ids.join(", ")}` : "No exact ticket match"].filter(Boolean).join(" · ");
+    titleBlock.append(element("p", "", metadata));
+    const badgeAction = record.action || "hold";
+    const badge = element("span", `badge ${badgeAction}`, isProposal(record) ? "Reply proposal" : (badgeAction === "hold" ? "Hold for staff" : "Route to staff"));
+    header.append(titleBlock, badge);
+    card.append(header);
+
+    if (Array.isArray(record.risk_flags) && record.risk_flags.length) {
+      const risks = element("div", "risk-list");
+      for (const risk of record.risk_flags) risks.append(element("span", "risk", risk));
+      card.append(risks);
+    }
+
+    const tickets = Array.isArray(record.ticket_facts) ? record.ticket_facts : [];
+    if (tickets.length) {
+      card.append(element("h3", "", "Ticket evidence"));
+      const facts = element("div", "facts");
+      for (const ticket of tickets) {
+        facts.append(makeFact("ID", ticket.ticket || "unknown"));
+        facts.append(makeFact("Product", ticket.product || "not listed"));
+        facts.append(makeFact("Status", ticket.status || "not listed"));
+        if (ticket.visit_date) facts.append(makeFact("Visit date", ticket.visit_date));
+        if (ticket.slot) facts.append(makeFact("Slot", ticket.slot));
+      }
+      card.append(facts);
+    }
+
+    if (isProposal(record)) {
+      card.append(element("h3", "", "Proposed reply"));
+      card.append(element("div", "draft-box", record.draft_reply));
+      const actions = element("div", "actions");
+      const decision = decisions.get(record.message_id);
+      if (!decision) {
+        const approve = element("button", "approve", "Approve for handoff");
+        approve.type = "button";
+        approve.addEventListener("click", () => decide(record, "approved"));
+        const reject = element("button", "reject", "Reject");
+        reject.type = "button";
+        reject.addEventListener("click", () => decide(record, "rejected"));
+        actions.append(approve, reject);
+      } else {
+        actions.append(element("span", `badge ${decision.status}`, decision.status === "approved" ? "Approved" : "Rejected"));
+        const reviewer = decision.reviewer ? ` by ${decision.reviewer}` : "";
+        const when = new Date(decision.decided_at).toLocaleString();
+        actions.append(element("p", "decision", `${decision.status === "approved" ? "Approved" : "Rejected"}${reviewer} · ${when}`));
+        const change = element("button", "", "Change decision");
+        change.type = "button";
+        change.addEventListener("click", () => { decisions.delete(record.message_id); render(); });
+        actions.append(change);
+      }
+      card.append(actions);
+    } else {
+      card.append(element("p", "muted", "No reply proposal is available. Review the hold or routing reason with the support team."));
+    }
+    return card;
+  }
+
+  function render() {
+    renderSummary();
+    const filter = filterInput.value;
+    const filtered = records.filter(record => {
+      if (filter === "no-proposal") return !isProposal(record);
+      if (!isProposal(record)) return filter === "all";
+      return filter === "all" || decisions.get(record.message_id)?.status === filter || (!decisions.has(record.message_id) && filter === "pending");
+    });
+    if (!filtered.length) {
+      resultsNode.replaceChildren(element("div", "empty", records.length ? "No messages match this filter." : "Choose a CLI JSON file to begin."));
+      return;
+    }
+    resultsNode.replaceChildren(...filtered.map(renderRecord));
+  }
+
+  function decide(record, status) {
+    decisions.set(record.message_id, {
+      status,
+      reviewer: reviewerInput.value.trim(),
+      decided_at: new Date().toISOString()
+    });
+    showNotice(`${record.message_id} marked ${status}.`);
+    render();
+  }
+
+  function exportApproved() {
+    if (pendingCount() !== 0) return;
+    const reviewer = reviewerInput.value.trim();
+    const approvedDrafts = records.filter(record => decisions.get(record.message_id)?.status === "approved").map(record => ({
+      message_id: record.message_id,
+      subject: record.subject || "",
+      matched_ticket_ids: Array.isArray(record.matched_ticket_ids) ? record.matched_ticket_ids : [],
+      ticket_facts: Array.isArray(record.ticket_facts) ? record.ticket_facts : [],
+      intent: record.intent || "",
+      risk_flags: Array.isArray(record.risk_flags) ? record.risk_flags : [],
+      approved_reply: record.draft_reply,
+      reviewed_by: decisions.get(record.message_id).reviewer || reviewer || null,
+      approved_at: decisions.get(record.message_id).decided_at
+    }));
+    const handoff = {
+      schema_version: 1,
+      source_file: sourceFile,
+      created_at: new Date().toISOString(),
+      review_complete: true,
+      source_message_count: records.length,
+      proposal_count: proposalCount(),
+      approved_count: approvedDrafts.length,
+      rejected_count: rejectedCount(),
+      approved_drafts: approvedDrafts
+    };
+    const blob = new Blob([JSON.stringify(handoff, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `approved-support-drafts-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showNotice(`Exported ${approvedDrafts.length} approved draft${approvedDrafts.length === 1 ? "" : "s"}.`);
+  }
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      records = validateRecords(parsed);
+      decisions = new Map();
+      sourceFile = file.name;
+      fileNameNode.textContent = `Loaded ${file.name}`;
+      showNotice(`Loaded ${records.length} messages; review ${proposalCount()} reply proposals.`);
+      render();
+    } catch (error) {
+      records = [];
+      decisions = new Map();
+      sourceFile = "";
+      fileNameNode.textContent = "No file loaded";
+      showNotice(error instanceof Error ? error.message : "Could not read the selected JSON file.", true);
+      render();
+    }
+  });
+  filterInput.addEventListener("change", render);
+  exportButton.addEventListener("click", exportApproved);
+  resetButton.addEventListener("click", () => {
+    decisions = new Map();
+    showNotice("Review decisions cleared.");
+    render();
+  });
+
+  const embeddedData = document.getElementById("triage-data");
+  if (embeddedData) {
+    try {
+      const payload = JSON.parse(embeddedData.textContent);
+      records = validateRecords(payload.records);
+      sourceFile = typeof payload.source_file === "string" ? payload.source_file : "CLI output";
+      document.getElementById("file-control").hidden = true;
+      document.getElementById("load-heading").textContent = "Output loaded";
+      fileNameNode.textContent = `Preloaded from ${sourceFile}`;
+      showNotice(`Loaded ${records.length} messages; review ${proposalCount()} reply proposals.`);
+    } catch (error) {
+      records = [];
+      showNotice(error instanceof Error ? error.message : "Could not read embedded CLI output.", true);
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

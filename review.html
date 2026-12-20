@@ -66,7 +66,7 @@
   <section class="panel" aria-labelledby="load-heading">
     <h2 id="load-heading">1. Load CLI output</h2>
     <div class="controls">
-      <div>
+      <div id="file-control">
         <label for="file">CLI JSON file</label>
         <input id="file" type="file" accept=".json,application/json">
       </div>
@@ -101,6 +101,7 @@
   </section>
   <p class="footer">Before sending an approved draft, the support agent should open the original email, verify the recipient and current ticket state, and send from the approved support channel.</p>
 </main>
+<!-- TRIAGE_DATA_PLACEHOLDER -->
 <script>
 (() => {
   "use strict";
@@ -297,7 +298,7 @@
     document.body.append(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     showNotice(`Exported ${approvedDrafts.length} approved draft${approvedDrafts.length === 1 ? "" : "s"}.`);
   }
 
@@ -328,6 +329,22 @@
     showNotice("Review decisions cleared.");
     render();
   });
+
+  const embeddedData = document.getElementById("triage-data");
+  if (embeddedData) {
+    try {
+      const payload = JSON.parse(embeddedData.textContent);
+      records = validateRecords(payload.records);
+      sourceFile = typeof payload.source_file === "string" ? payload.source_file : "CLI output";
+      document.getElementById("file-control").hidden = true;
+      document.getElementById("load-heading").textContent = "Output loaded";
+      fileNameNode.textContent = `Preloaded from ${sourceFile}`;
+      showNotice(`Loaded ${records.length} messages; review ${proposalCount()} reply proposals.`);
+    } catch (error) {
+      records = [];
+      showNotice(error instanceof Error ? error.message : "Could not read embedded CLI output.", true);
+    }
+  }
   render();
 })();
 </script>

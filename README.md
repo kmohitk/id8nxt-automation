@@ -14,17 +14,17 @@ Requires Python 3.10 or newer. No third-party packages, API key, or network acce
 python3 triage.py sample/client-inbox.json --output output/results.json
 ```
 
-All outputs set `approval_required` to `true`. The included `output/sample-results.json` is the result for the sample inbox.
+Each run writes both `output/results.json` and a self-contained `output/results.html` with that run's data embedded. All outputs set `approval_required` to `true`. The included `output/sample-results.json` and `output/sample-results.html` are the sample run.
 
 ## Review and handoff
 
-1. Open `review.html` in a browser.
-2. Select the JSON file produced by the CLI.
+1. Open the generated `output/results.html` in a browser. It loads the corresponding CLI results automatically. (The repository's top-level `review.html` remains available for manually loading a JSON file.)
+2. Review each proposal in the preloaded page.
 3. For each reply proposal, compare its matched ticket facts with the draft, then choose **Approve for handoff** or **Reject**. Hold and route records are shown without a reply proposal.
 4. When every proposal has a decision, choose **Export approved handoff**. The downloaded JSON contains approved drafts only, with message IDs, ticket references, facts, reviewer initials (if entered), and decision times.
 5. Share that file with the support team through its approved internal channel. Agents use the message ID to find the original email, verify the recipient and current ticket state, then send from the normal support inbox.
 
-The review page is a local static HTML file. It has no server or network calls and keeps decisions in page memory until the handoff is downloaded; closing or refreshing the page clears unfinished decisions. It does not send customer replies or change tickets.
+The generated page is a self-contained static HTML file with the CLI output embedded. It has no server or network calls and keeps decisions in page memory until the handoff is downloaded; closing or refreshing the page clears unfinished decisions. It does not send customer replies or change tickets. Hosting it is possible, but because the file contains the output data, host it only behind the client's authenticated support service. A production backend can accept the approved handoff JSON after adding authentication and server-side decision logging; the current page does not post data anywhere.
 
 ## Output fields
 
