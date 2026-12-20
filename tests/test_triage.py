@@ -21,11 +21,15 @@ class TriageTests(unittest.TestCase):
 
         def fake_model(model_input):
             seen_inputs.append(model_input)
+            if model_input["email"]["subject"] == "Status of my service request":
+                reply = "Ticket SR-99999 is scheduled."
+            else:
+                reply = "Your ticket is scheduled based on the supplied export."
             return {
                 "intent": "service_status",
                 "risk_flags": [],
                 "action": "draft",
-                "draft_reply": "Your ticket is scheduled based on the supplied export.",
+                "draft_reply": reply,
             }
 
         results = process_inbox(self.data, fake_model)
@@ -33,6 +37,9 @@ class TriageTests(unittest.TestCase):
         self.assertEqual(len({result["message_id"] for result in results}), 24)
         by_id = {result["message_id"]: result for result in results}
         self.assertEqual(by_id["m05"]["matched_ticket_ids"], ["SR-40087"])
+        self.assertEqual(by_id["m05"]["action"], "hold")
+        self.assertIn("unmatched_ticket_id_in_draft", by_id["m05"]["risk_flags"])
+        self.assertIsNone(by_id["m05"]["draft_reply"])
         self.assertEqual(by_id["m14"]["explicit_ticket_references"], [])
         self.assertEqual(by_id["m14"]["matched_ticket_ids"], [])
         self.assertEqual(by_id["m08"]["action"], "hold")

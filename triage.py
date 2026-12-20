@@ -220,6 +220,17 @@ def process_inbox(
             interpretation["action"] = forced_action
             interpretation["draft_reply"] = None
 
+        draft_ticket_ids = {
+            ticket_id.upper()
+            for ticket_id in MESSAGE_ID_RE.findall(interpretation["draft_reply"] or "")
+        }
+        if not draft_ticket_ids.issubset(set(refs)):
+            interpretation["action"] = "hold"
+            interpretation["draft_reply"] = None
+            interpretation["risk_flags"] = sorted(
+                set(interpretation["risk_flags"] + ["unmatched_ticket_id_in_draft"])
+            )
+
         if not refs and interpretation["action"] == "draft":
             # No ticket match means a draft must not imply ticket-specific facts.
             interpretation["action"] = "hold"
