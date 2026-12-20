@@ -16,6 +16,10 @@ python3 triage.py sample/client-inbox.json --output output/results.json
 
 Each run writes both `output/results.json` and a self-contained `output/results.html` with that run's data embedded. All outputs set `approval_required` to `true`. The included `output/sample-results.json` and `output/sample-results.html` are the sample run.
 
+## Demo video
+
+[Watch the narrated CLI and review-page demo](output/cli-review-demo.mp4). It uses the fictional sample and accurately labels this version as local rules and templates, with no AI model or automatic sending.
+
 ## Review and handoff
 
 1. Open the generated `output/results.html` in a browser; it embeds the corresponding CLI results and needs no server. Or open the standalone [review.html](review.html) and select any CLI JSON file.
