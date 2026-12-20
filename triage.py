@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
-MODEL_ID = "gemini-4-hydrogen"
+MODEL_ID = "gemini-helium"
 MESSAGE_ID_RE = re.compile(r"(?<![A-Z0-9])SR-\d{5}(?!\d)", re.IGNORECASE)
 AADHAAR_RE = re.compile(r"(?<!\d)(?:\d{4}[ -]?){2}\d{4}(?!\d)")
 INDIA_PHONE_RE = re.compile(r"(?<!\w)(?:\+?91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\w)")

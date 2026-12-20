@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from triage import offline_preview_classifier, process_inbox
+from triage import MODEL_ID, offline_preview_classifier, process_inbox
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class TriageTests(unittest.TestCase):
     def setUp(self):
+        self.assertEqual(MODEL_ID, "gemini-helium")
         self.data = json.loads((ROOT / "sample" / "client-inbox.json").read_text(encoding="utf-8"))
         # Reinsert fictional values only in memory so the redaction path itself is tested.
         by_id = {message["id"]: message for message in self.data["inbox"]}
